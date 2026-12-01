@@ -27,6 +27,8 @@
 #include "xl9555.h"
 #include <stdio.h>
 #include "freertos_demo.h"
+#include "esp_log.h"
+
 
 
 /**
@@ -37,6 +39,10 @@
 void app_main(void)
 {
     esp_err_t ret;
+
+    ESP_LOGI("R1_TEST", "app_main start: task=%s, core=%d",
+        pcTaskGetName(NULL),
+        (int)xPortGetCoreID());
 
     ret = nvs_flash_init();     /* 初始化NVS */
     if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND)
@@ -52,4 +58,6 @@ void app_main(void)
     spilcd_init();              /* LCD屏初始化 */
 
     freertos_demo();            /* 运行FreeRTOS例程 */
+
+    ESP_LOGI("R1_TEST", "app_main about to return");
 }

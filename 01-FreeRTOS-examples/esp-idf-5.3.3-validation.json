@@ -1,0 +1,94 @@
+{
+  "esp_idf_version": "v5.3.3",
+  "esp_idf_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+  "target": "esp32s3",
+  "passed": 18,
+  "failed": 0,
+  "hardware_tested": false,
+  "method": "在临时工程副本中构建，使用原有 sdkconfig；01–02 使用 idf.py build，03–18 使用等效的 CMake + Ninja 构建。核验应用固件、bootloader、分区表及分区大小。",
+  "changes": [
+    "第 01 个工程的 sdkconfig 迁移到 ESP-IDF 5.3.3。",
+    "本机 18 个工程的 VS Code 配置统一到 5.3.3；按仓库忽略规则，机器相关设置保留在本地。",
+    "应用源码及其他工程的 sdkconfig 保持不变。"
+  ],
+  "notes": [
+    "所有工程的 LCD 驱动存在未使用变量 temp 告警，不影响构建。",
+    "第 02 个工程的 SOC_CPU_WATCHPOINT_MAX_REGION_SIZE 和 SOC_SDM_GROUPS 旧值在配置生成时自动纠正。",
+    "第 02 个工程采用 2MB Flash、100Hz tick；其他工程采用 16MB Flash、1000Hz tick。这些差异保留。",
+    "尚未烧录或进行硬件运行测试。"
+  ],
+  "projects": [
+    {
+      "project": "01_Trends_task_creation_and_deletion",
+      "result": "PASS"
+    },
+    {
+      "project": "02_Static_task_creation_and_deletion",
+      "result": "PASS"
+    },
+    {
+      "project": "03_Task_suspension_and_recovery",
+      "result": "PASS"
+    },
+    {
+      "project": "04_Insertion_and_deletion_list_items",
+      "result": "PASS"
+    },
+    {
+      "project": "05_Time_slice_scheduling",
+      "result": "PASS"
+    },
+    {
+      "project": "06_Queue_operation",
+      "result": "PASS"
+    },
+    {
+      "project": "07_Queue_Set",
+      "result": "PASS"
+    },
+    {
+      "project": "08_Queue_Set_Simulation_Event_Flags",
+      "result": "PASS"
+    },
+    {
+      "project": "09_Binary_semaphore_operation",
+      "result": "PASS"
+    },
+    {
+      "project": "10_Counting_type_semaphore_operation",
+      "result": "PASS"
+    },
+    {
+      "project": "11_Priority_inversion",
+      "result": "PASS"
+    },
+    {
+      "project": "12_Mutex_semaphore",
+      "result": "PASS"
+    },
+    {
+      "project": "13_Software_Timers",
+      "result": "PASS"
+    },
+    {
+      "project": "14_Event_flag",
+      "result": "PASS"
+    },
+    {
+      "project": "15_Task_notification_simulation_binary_semaphore",
+      "result": "PASS"
+    },
+    {
+      "project": "16_Task_notification_analog_count_semaphore",
+      "result": "PASS"
+    },
+    {
+      "project": "17_Task_notification_simulation_message_email",
+      "result": "PASS"
+    },
+    {
+      "project": "18_Task_notification_simulation_event_flag_group",
+      "result": "PASS"
+    }
+  ]
+}
